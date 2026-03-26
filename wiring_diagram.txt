@@ -1,0 +1,84 @@
+PIR SECURITY SYSTEM — WIRING SCHEMATIC
+=======================================
+Arduino Uno / Nano
+Drawn in ASCII for quick reference.
+
+                        +-----+
+           +-----[USB]--+     |
+           |    RESET   |     |
+           |            | UNO |
+    5V ────┤ 5V         |     |
+   GND ────┤ GND        +-----+
+           |
+           ├─ D2 ──────────────────────── PIR Sensor OUT
+           │
+           ├─ D3 ──── [220Ω] ──────────── Green LED (+)
+           │                                         │
+           │                              GND ───────┘
+           │
+           ├─ D4 ──── [220Ω] ──────────── Red LED (+)
+           │                                       │
+           │                              GND ─────┘
+           │
+           ├─ D8 ──────────────────────── Buzzer (+)
+           │                                      │
+           │                              GND ────┘
+           │
+           ├─ A4 (SDA) ─────────────────── LCD I2C SDA
+           │
+           └─ A5 (SCL) ─────────────────── LCD I2C SCL
+
+
+═══════════════════════════════════════
+  PIR Sensor (HC-SR501)
+═══════════════════════════════════════
+
+    ┌────────────────────┐
+    │  HC-SR501 (front)  │
+    │  ┌──────────────┐  │
+    │  │   Fresnel    │  │
+    │  │     Lens     │  │
+    │  └──────────────┘  │
+    │   [Sx]      [Tx]   │  ← Potentiometers (sensitivity / time-delay)
+    └──┬──────┬──────┬───┘
+       │      │      │
+      VCC    OUT    GND
+       │      │      │
+      5V    D2(Uno) GND
+
+
+═══════════════════════════════════════
+  16x2 LCD with I2C Back-pack
+═══════════════════════════════════════
+
+    ┌─────────────────────────┐
+    │ GND  VCC  SDA  SCL      │  ← I2C 4-pin header
+    └──┬────┬────┬────┬───────┘
+       │    │    │    │
+      GND  5V   A4  A5
+                (SDA)(SCL)
+
+
+═══════════════════════════════════════
+  LED Wiring Detail
+═══════════════════════════════════════
+
+  Arduino Pin 3 ──┬── [220Ω] ──┬── Green LED(+)
+                  │             │
+                  │            LED(–) ── GND
+                  │
+  Arduino Pin 4 ──┬── [220Ω] ──┬── Red LED(+)
+                  │             │
+                  │            LED(–) ── GND
+
+
+═══════════════════════════════════════
+  Buzzer Wiring
+═══════════════════════════════════════
+
+  Arduino Pin 8 ──── Buzzer (+)
+  GND           ──── Buzzer (–)
+
+  NOTE: This code uses tone() which requires a PASSIVE buzzer.
+        Active buzzers (self-oscillating) use digitalWrite() instead.
+

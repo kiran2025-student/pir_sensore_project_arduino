@@ -1,0 +1,13 @@
+Component,Model/Spec,Quantity,Purpose,Approx. Cost (USD)
+Arduino Uno / Nano,ATmega328P,1,Microcontroller brain,$5–$10
+PIR Motion Sensor,HC-SR501,1,Detects movement via infrared,$1–$3
+16x2 LCD Display,HD44780 + I2C backpack (PCF8574),1,Shows system status messages,$2–$5
+Green LED,5mm / any colour,1,Indicates SECURE state,$0.10
+Red LED,5mm / any colour,1,Indicates ALERT state,$0.10
+Passive Buzzer,3–5V passive piezo,1,Audio alarm output,$0.50
+Resistor,220Ω (for LEDs),2,Current limiting for LEDs,$0.05
+Breadboard,Full or half size,1,Prototyping connections,$1–$3
+Jumper Wires,Male-to-male,~15,Connections between components,$1–$2
+USB Cable,Type-B (Uno) or Mini-B (Nano),1,Power and programming,$1–$2
+
+TOTAL ESTIMATED COST,,,,$11–$26
